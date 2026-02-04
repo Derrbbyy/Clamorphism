@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About Our Mission</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#4299f0",
+            "background-light": "#fdfbf7", // Creamier base for claymorphism
+            "background-dark": "#101922",
+            "sage": "#b2c1b0",
+            "clay-surface": "#f0f4f0",
+          },
+          fontFamily: {
+            "display": ["Lexend", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "1.5rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          boxShadow: {
+            'clay-flat': '8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff',
+            'clay-pressed': 'inset 6px 6px 12px #cfd8cf, inset -6px -6px 12px #ffffff',
+            'clay-elevated': '12px 12px 24px #d1d9e6, -12px -12px 24px #ffffff, inset 2px 2px 4px rgba(255,255,255,0.5)',
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Lexend', sans-serif;
+    }
+    .clay-card {
+      background: #fdfbf7;
+      box-shadow: 12px 12px 24px #e0e5ec, -12px -12px 24px #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .clay-inset {
+      background: #f0f4f0;
+      box-shadow: inset 8px 8px 16px #d1d9d1, inset -8px -8px 16px #ffffff;
+    }
+    .clay-button {
+      background: #4299f0;
+      box-shadow: 6px 6px 12px #c2d5e8, -6px -6px 12px #ffffff, inset 2px 2px 4px rgba(255,255,255,0.3);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <link rel="stylesheet" href="style.css">
+  <script src="scripts.js" defer></script>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen text-[#111418]">
+<header class="site-header clay-card">
+  <div class="site-brand"><div class="logo">EC</div><div>
+    <div class="text-xl font-black">EduClay</div>
+    <div class="text-[12px] text-[#617589]">Approachable education</div>
+  </div></div>
+  <nav class="nav-desktop flex items-center gap-2">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="learning.html">Courses</a>
+    <a class="nav-link" href="about.html">About</a>
+    <a class="nav-link" href="#contact">Contact</a>
+  </nav>
+  <div class="flex items-center gap-3">
+    <a class="clay-btn clay-btn-primary nav-desktop" href="learning.html">Join</a>
+    <button id="mobileMenuBtn" class="nav-mobile-btn clay-btn clay-btn-ghost"> <span class="material-symbols-outlined">menu</span></button>
+  </div>
+</header>
+
+<div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+  <div class="mobile-panel">
+    <div class="flex items-center justify-between mb-4">
+      <div class="site-brand"><div class="logo">EC</div><div class="ml-2">EduClay</div></div>
+      <button id="mobileClose" onclick="document.getElementById('mobileMenu').classList.remove('open')">Close</button>
+    </div>
+    <div class="flex flex-col gap-2">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="learning.html">Courses</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="#contact">Contact</a>
+    </div>
+  </div>
+</div>
+<main class="container pb-20">
+<!-- Hero Header Image -->
+<div class="px-4 py-4">
+<div class="w-full bg-clay-surface rounded-xl min-h-[220px] flex items-center justify-center overflow-hidden shadow-clay-flat border-4 border-white" data-alt="Soft 3D educational icons like books and globes in pastel colors">
+<div class="flex flex-col items-center gap-2">
+<span class="material-symbols-outlined text-primary text-7xl opacity-80">school</span>
+<div class="h-2 w-24 bg-primary/20 rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Mission Statement (Pressed/Inset Style) -->
+<div class="px-4 py-6 animate-target">
+<h2 class="text-[#111418] dark:text-white text-2xl font-bold px-1 pb-4">Our Vision</h2>
+<div class="clay-inset p-8 rounded-xl">
+<p class="text-[#4a5568] dark:text-slate-300 text-lg leading-relaxed font-medium">
+          We believe in education that feels as <span class="text-primary font-bold">approachable</span> as it is professional. 
+        </p>
+<p class="mt-4 text-[#4a5568] dark:text-slate-300 text-base leading-relaxed">
+          Our platform combines a cutting-edge curriculum with a tactile, friendly environment designed to foster a community of lifelong learners who value both creativity and structure.
+        </p>
+</div>
+</div>
+<!-- Section: Our Teachers -->
+<div class="mt-4 animate-target">
+<h2 class="text-[#111418] dark:text-white text-2xl font-bold px-5 pb-6">Our Teachers</h2>
+<div class="flex flex-col gap-6 px-4">
+<!-- Teacher Card 1 -->
+<div class="clay-card flex items-center p-4 rounded-xl gap-4">
+<div class="size-20 rounded-full bg-sage flex items-center justify-center shadow-clay-flat border-4 border-white overflow-hidden shrink-0">
+<div class="bg-white/40 w-full h-full flex items-center justify-center" data-alt="3D clay character avatar of a male teacher with glasses">
+<span class="material-symbols-outlined text-white text-4xl">face_6</span>
+</div>
+</div>
+<div class="flex flex-col">
+<h3 class="text-[#111418] text-lg font-bold">Dr. Julian Reed</h3>
+<p class="text-[#617589] text-sm font-medium">Head of Applied Physics</p>
+<div class="mt-2 flex gap-1">
+<span class="material-symbols-outlined text-primary text-xs">star</span>
+<span class="material-symbols-outlined text-primary text-xs">star</span>
+<span class="material-symbols-outlined text-primary text-xs">star</span>
+<span class="material-symbols-outlined text-primary text-xs">star</span>
+<span class="material-symbols-outlined text-primary text-xs">star</span>
+</div>
+</div>
+<div class="ml-auto">
+<span class="material-symbols-outlined text-primary/40">chevron_right</span>
+</div>
+</div>
+<!-- Teacher Card 2 -->
+<div class="clay-card flex items-center p-4 rounded-xl gap-4">
+<div class="size-20 rounded-full bg-primary/30 flex items-center justify-center shadow-clay-flat border-4 border-white overflow-hidden shrink-0">
+<div class="bg-white/40 w-full h-full flex items-center justify-center" data-alt="3D clay character avatar of a female teacher with a bun">
+<span class="material-symbols-outlined text-white text-4xl">face_3</span>
+</div>
+</div>
+<div class="flex flex-col">
+<h3 class="text-[#111418] text-lg font-bold">Prof. Elena Moss</h3>
+<p class="text-[#617589] text-sm font-medium">UX/UI Design Mentor</p>
+<div class="mt-2 flex gap-1">
+<span class="material-symbols-outlined text-primary text-xs">star</span>
+<span class="material-symbols-outlined text-primary text-xs">star</span>
+<span class="material-symbols-outlined text-primary text-xs">star</span>
+<span class="material-symbols-outlined text-primary text-xs">star</span>
+<span class="material-symbols-outlined text-primary text-xs">star_half</span>
+</div>
+</div>
+<div class="ml-auto">
+<span class="material-symbols-outlined text-primary/40">chevron_right</span>
+</div>
+</div>
+<!-- Teacher Card 3 -->
+<div class="clay-card flex items-center p-4 rounded-xl gap-4">
+<div class="size-20 rounded-full bg-orange-100 flex items-center justify-center shadow-clay-flat border-4 border-white overflow-hidden shrink-0">
+<div class="bg-white/40 w-full h-full flex items-center justify-center" data-alt="3D clay character avatar of a friendly teacher">
+<span class="material-symbols-outlined text-white text-4xl">face_2</span>
+</div>
+</div>
+<div class="flex flex-col">
+<h3 class="text-[#111418] text-lg font-bold">Marcus Thorne</h3>
+<p class="text-[#617589] text-sm font-medium">Digital Marketing Lead</p>
+<div class="mt-2 flex gap-1">
+<span class="material-symbols-outlined text-primary text-xs">star</span>
+<span class="material-symbols-outlined text-primary text-xs">star</span>
+<span class="material-symbols-outlined text-primary text-xs">star</span>
+<span class="material-symbols-outlined text-primary text-xs">star</span>
+<span class="material-symbols-outlined text-primary text-xs">star</span>
+</div>
+</div>
+<div class="ml-auto">
+<span class="material-symbols-outlined text-primary/40">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Values & Approach -->
+  <section class="mt-8 animate-target">
+    <h2 class="text-xl font-bold mb-3">Values & Approach</h2>
+    <div class="clay-card p-4">
+      <p class="muted">We prioritize clarity, accessibility, and project-based mastery. Lessons are short, scaffolded, and supported by mentors and peer review.</p>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section class="mt-8 animate-target">
+    <h2 class="text-xl font-bold mb-3">Contact Us</h2>
+    <form class="contact-form clay-card p-4" onsubmit="return false;">
+      <label class="block mb-2"><input name="name" class="form-input" placeholder="Your name" required></label>
+      <label class="block mb-2"><input name="email" type="email" class="form-input" placeholder="Email" required></label>
+      <label class="block mb-2"><textarea name="message" class="form-input" placeholder="How can we help?" rows="4" required></textarea></label>
+      <button type="submit" class="clay-btn clay-btn-primary">Send Message</button>
+    </form>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer id="contact" class="site-footer">
+  <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-start gap-6">
+    <div class="flex-1">
+      <div class="text-xl font-bold">EduClay</div>
+      <p class="text-sm text-[#617589] mt-2">We combine professional rigor with friendly, approachable learning experiences.</p>
+    </div>
+    <div class="flex-1">
+      <h4 class="font-bold">Reach Us</h4>
+      <p class="text-sm text-[#617589] mt-3">Email: <a href="mailto:hello@educlay.example">hello@educlay.example</a></p>
+    </div>
+  </div>
+</footer>
+<!-- Bottom Nav Indicator (iOS style) -->
+<div class="fixed bottom-0 left-0 right-0 h-10 bg-background-light/95 flex items-center justify-center">
+<div class="w-32 h-1.5 bg-black/10 rounded-full"></div>
+</div>
+</body></html>

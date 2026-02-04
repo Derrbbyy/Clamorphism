@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Learning Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4299f0",
+                        "background-light": "#f1f5f9",
+                        "background-dark": "#101922",
+                        "pastel-blue": "#e0f2fe",
+                        "pastel-green": "#f0fdf4",
+                        "pastel-mint": "#ecfdf5",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1.5rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'clay': '0 10px 20px rgba(0,0,0,0.05), inset 0 -4px 6px rgba(0,0,0,0.1), inset 0 4px 6px rgba(255,255,255,0.7)',
+                        'clay-hover': '0 15px 30px rgba(0,0,0,0.08), inset 0 -6px 8px rgba(0,0,0,0.12), inset 0 6px 8px rgba(255,255,255,0.8)',
+                        'groove': 'inset 2px 2px 5px rgba(0,0,0,0.05), inset -2px -2px 5px rgba(255,255,255,0.8)',
+                        'tube': 'inset 0 4px 8px rgba(0,0,0,0.1), 0 2px 4px rgba(255,255,255,0.5)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .clay-card {
+            box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+            transition: all 0.3s ease;
+        }
+        .clay-card:active {
+            box-shadow: inset 4px 4px 8px #d1d9e6, inset -4px -4px 8px #ffffff;
+            transform: scale(0.98);
+        }
+        .groove-input {
+            box-shadow: inset 6px 6px 12px #d1d9e6, inset -6px -6px 12px #ffffff;
+        }
+        .puffy-bar {
+            box-shadow: inset 4px 4px 8px rgba(0,0,0,0.1), inset -4px -4px 8px rgba(255,255,255,0.8);
+        }
+        .puffy-progress {
+            box-shadow: 0 2px 10px rgba(66, 153, 240, 0.4);
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+    <script src="scripts.js" defer></script>
+    </head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen">
+<header class="site-header clay-card">
+    <div class="site-brand"><div class="logo">EC</div><div>
+        <div class="text-xl font-black">EduClay</div>
+        <div class="text-[12px] text-[#617589]">Learn with touchable visuals</div>
+    </div></div>
+    <nav class="nav-desktop flex items-center gap-2">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="learning.html">Courses</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="#contact">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+        <a class="clay-btn clay-btn-primary nav-desktop" href="learning.html">My Courses</a>
+        <button id="mobileMenuBtn" class="nav-mobile-btn clay-btn clay-btn-ghost"> <span class="material-symbols-outlined">menu</span></button>
+    </div>
+</header>
+
+<div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+    <div class="mobile-panel">
+        <div class="flex items-center justify-between mb-4">
+            <div class="site-brand"><div class="logo">EC</div><div class="ml-2">EduClay</div></div>
+            <button id="mobileClose" onclick="document.getElementById('mobileMenu').classList.remove('open')">Close</button>
+        </div>
+        <div class="flex flex-col gap-2">
+            <a class="nav-link" href="index.html">Home</a>
+            <a class="nav-link" href="learning.html">Courses</a>
+            <a class="nav-link" href="about.html">About</a>
+            <a class="nav-link" href="#contact">Contact</a>
+        </div>
+    </div>
+</div>
+<!-- Search Bar (Soft Groove) -->
+<div class="px-6 py-4 animate-target">
+<label class="flex flex-col w-full">
+<div class="flex w-full items-stretch rounded-full h-14 groove-input bg-background-light overflow-hidden">
+<div class="text-[#617589] flex items-center justify-center pl-6">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full border-none bg-transparent focus:outline-0 focus:ring-0 h-full placeholder:text-gray-400 px-4 text-base font-normal leading-normal" placeholder="Search courses..." value=""/>
+</div>
+</label>
+</div>
+<!-- Main Content -->
+<main class="px-6 pb-24">
+<!-- Puffy Progress Section -->
+<section class="mb-8 animate-target">
+<div class="bg-white dark:bg-slate-800 rounded-xl p-6 clay-card">
+<div class="flex justify-between items-end mb-4">
+<div>
+<p class="text-sm font-medium text-gray-500 mb-1">Current Course</p>
+<h4 class="text-lg font-bold text-[#111418] dark:text-white">UI/UX Claymorphism</h4>
+</div>
+<span class="text-primary font-bold text-xl">45%</span>
+</div>
+<!-- Puffy Tube Progress Bar -->
+<div class="h-6 w-full puffy-bar bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden relative border border-white/50">
+<div class="h-full bg-primary puffy-progress rounded-full flex items-center justify-end px-2" style="width: 45%;">
+<div class="h-2 w-2 bg-white/50 rounded-full"></div>
+</div>
+</div>
+<p class="mt-3 text-xs text-gray-400 font-medium">12 of 28 lessons completed</p>
+</div>
+</section>
+<!-- Section Header -->
+<div class="flex items-center justify-between mb-4 animate-target">
+<h3 class="text-[#111418] dark:text-white text-xl font-bold">Course Modules</h3>
+<button class="text-primary text-sm font-semibold">See All</button>
+</div>
+<!-- Module Filters -->
+<div class="flex gap-2 items-center mb-3">
+  <button data-filter="all" class="clay-btn clay-btn-ghost active">All</button>
+  <button data-filter="beginner" class="clay-btn clay-btn-ghost">Beginner</button>
+  <button data-filter="intermediate" class="clay-btn clay-btn-ghost">Intermediate</button>
+  <button data-filter="advanced" class="clay-btn clay-btn-ghost">Advanced</button>
+</div>
+
+<!-- Modules Grid -->
+<div class="course-grid">
+  <div class="course-card clay-card" data-level="beginner">
+    <div class="flex items-center justify-between">
+      <div>
+        <div class="level-badge">Beginner</div>
+        <h4 class="course-title font-bold mt-2">Visual Principles</h4>
+        <p class="muted text-sm">8 Lessons · 1.5 hrs</p>
+      </div>
+      <div class="text-right">
+        <button data-open-course="visual" class="clay-btn clay-btn-primary">View</button>
+      </div>
+    </div>
+  </div>
+  <div class="course-card clay-card" data-level="intermediate">
+    <div class="flex items-center justify-between">
+      <div>
+        <div class="level-badge">Intermediate</div>
+        <h4 class="course-title font-bold mt-2">Layout Mastery</h4>
+        <p class="muted text-sm">12 Lessons · 3 hrs</p>
+      </div>
+      <div class="text-right">
+        <button data-open-course="layout" class="clay-btn clay-btn-primary">View</button>
+      </div>
+    </div>
+  </div>
+  <div class="course-card clay-card" data-level="beginner">
+    <div class="flex items-center justify-between">
+      <div>
+        <div class="level-badge">Beginner</div>
+        <h4 class="course-title font-bold mt-2">Color Theory</h4>
+        <p class="muted text-sm">6 Lessons · 1 hr</p>
+      </div>
+      <div class="text-right">
+        <button data-open-course="color" class="clay-btn clay-btn-primary">View</button>
+      </div>
+    </div>
+  </div>
+  <div class="course-card clay-card" data-level="advanced">
+    <div class="flex items-center justify-between">
+      <div>
+        <div class="level-badge">Advanced</div>
+        <h4 class="course-title font-bold mt-2">Animation Pro</h4>
+        <p class="muted text-sm">15 Lessons · 5 hrs</p>
+      </div>
+      <div class="text-right">
+        <button data-open-course="animation" class="clay-btn clay-btn-primary">View</button>
+      </div>
+    </div>
+  </div>
+  <div class="course-card clay-card" data-level="advanced">
+    <div class="flex items-center justify-between">
+      <div>
+        <div class="level-badge">Advanced</div>
+        <h4 class="course-title font-bold mt-2">Final Certification</h4>
+        <p class="muted text-sm">Exam prep · Capstone project</p>
+      </div>
+      <div class="text-right">
+        <button data-open-course="cert" class="clay-btn clay-btn-primary">View</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Course Detail Modal -->
+<div id="modalBackdrop" class="modal-backdrop" aria-hidden="true">
+  <div id="courseModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-title font-bold text-xl">Course</div>
+    <p class="muted mt-2">Course description will appear here. Preview lessons, syllabus and projects.</p>
+    <div class="mt-4 flex gap-2">
+      <button data-close-modal class="clay-btn clay-btn-ghost">Close</button>
+      <a href="#" class="clay-btn clay-btn-primary">Start Course</a>
+    </div>
+  </div>
+</div>
+    </main>
+
+<!-- Footer -->
+<footer id="contact" class="site-footer">
+    <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-start gap-6">
+        <div class="flex-1">
+            <div class="text-xl font-bold">EduClay</div>
+            <p class="text-sm text-[#617589] mt-2">Start small, build mastery with practical lessons and projects.</p>
+        </div>
+        <div class="flex-1">
+            <h4 class="font-bold">Support</h4>
+            <p class="text-sm text-[#617589] mt-3">Email: <a href="mailto:support@educlay.example">support@educlay.example</a></p>
+        </div>
+    </div>
+</footer>
+
+<!-- Floating Bottom Navigation -->
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] bg-white/90 dark:bg-slate-900/90 backdrop-blur-md rounded-full shadow-2xl h-16 flex items-center justify-around px-4 z-50">
+<button class="text-primary flex flex-col items-center">
+<span class="material-symbols-outlined">home</span>
+</button>
+<button class="text-gray-400 flex flex-col items-center">
+<span class="material-symbols-outlined">school</span>
+</button>
+<button class="bg-primary size-12 rounded-full flex items-center justify-center text-white shadow-lg -translate-y-4">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="text-gray-400 flex flex-col items-center">
+<span class="material-symbols-outlined">chat</span>
+</button>
+<button class="text-gray-400 flex flex-col items-center">
+<span class="material-symbols-outlined">person</span>
+</button>
+</nav>
+</body></html>
